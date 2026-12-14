@@ -37,10 +37,6 @@ export const profile = {
       text: "Applied data work across marketing, credit risk, and mobility.",
     },
     {
-      label: "3 industries",
-      text: "Retail and e-commerce, banking and insurance, energy and mobility.",
-    },
-    {
       label: "End to end",
       text: "Pipelines, models, and the dashboard a team can actually open.",
     },
@@ -103,7 +99,7 @@ export const profile = {
         "Customer knowledge and marketing: value, purchase behavior, media performance, and promotional impact, in contact with ADEO data science.",
       highlights: [
         "Point of contact on data inside the marketing team, between business, data, and external partners.",
-        "Scores for lifetime value, appetite, segmentation, uplift, and campaign response.",
+        "Scores for lifetime value, appetite, churn, conversion, segmentation, uplift, and campaign response.",
         "Marketing mix modeling to estimate incremental revenue by media channel.",
         "Causal modeling of promotional investment, including graph-based approaches.",
         "Recommendation models and purchase-journey detection.",
@@ -246,11 +242,12 @@ export const profile = {
     },
   ],
   projectNote: "Also built small shops on Shopify and Etsy.",
+  code: ["Python", "SQL", "SAS", "R"],
+  outside: [
+    "I train every day. Trail and boxing. I want that streak to reach 1000 days without a break.",
+    "I follow the stock market and crypto on my own time.",
+  ],
   stack: [
-    {
-      group: "Languages",
-      items: ["Python", "SQL", "SAS", "R"],
-    },
     {
       group: "Pipelines",
       items: ["dbt", "Airflow", "Spark", "Databricks", "Azure Data Factory"],
@@ -329,20 +326,26 @@ export const profile = {
     { name: "English", level: "Fluent" },
     { name: "Spanish", level: "Basic" },
   ],
-  activities: "Trail running, boxing, and markets.",
   ui: {
     skip: "Skip to content",
     nav: [
       { id: "work", label: "Work" },
       { id: "expertise", label: "Expertise" },
+      { id: "industries", label: "Industries" },
+      { id: "languages", label: "Languages" },
       { id: "projects", label: "Projects" },
-      { id: "background", label: "Background" },
+      { id: "outside", label: "Outside" },
       { id: "contact", label: "Contact" },
     ],
     bring: "What I bring",
     work: "Work",
     earlier: "Earlier",
     how: "How I work",
+    industries: "Industries",
+    industriesLead: "The same work, in three markets.",
+    code: "Languages",
+    codeLead: "The four I use to do the work.",
+    outside: "Outside work",
     projects: "Projects",
     projectsLead: "Side work, including markets and crypto.",
     background: "Background",

@@ -36,10 +36,6 @@ export const profileFr = {
       text: "Du travail data appliqué, du marketing au risque crédit et à la mobilité.",
     },
     {
-      label: "3 secteurs",
-      text: "Retail et e-commerce, banque et assurance, énergie et mobilité.",
-    },
-    {
       label: "De bout en bout",
       text: "Pipelines, modèles, et le tableau de bord qu'une équipe peut ouvrir.",
     },
@@ -102,7 +98,7 @@ export const profileFr = {
         "Connaissance client et marketing: valeur, comportement d'achat, performance média et impact des promotions, en lien avec la data science ADEO.",
       highlights: [
         "Interlocuteur data dans l'équipe marketing, entre le métier, la data et les partenaires externes.",
-        "Scores de LTV, d'appétence, de segmentation, d'uplift et de réponse aux campagnes.",
+        "Scores de LTV, d'appétence, de churn, de conversion, de segmentation, d'uplift et de réponse aux campagnes.",
         "Mix marketing pour estimer le revenu incrémental par canal média.",
         "Modélisation causale de l'investissement promotionnel, y compris des approches par graphes.",
         "Modèles de recommandation et détection des parcours d'achat.",
@@ -243,11 +239,12 @@ export const profileFr = {
     },
   ],
   projectNote: "Aussi des petites boutiques sur Shopify et Etsy.",
+  code: ["Python", "SQL", "SAS", "R"],
+  outside: [
+    "Je m'entraîne tous les jours. Trail et boxe. Je veux tenir 1000 jours sans couper.",
+    "Je suis aussi le marché actions et la crypto, en dehors du travail.",
+  ],
   stack: [
-    {
-      group: "Langages",
-      items: ["Python", "SQL", "SAS", "R"],
-    },
     {
       group: "Pipelines",
       items: ["dbt", "Airflow", "Spark", "Databricks", "Azure Data Factory"],
@@ -326,20 +323,26 @@ export const profileFr = {
     { name: "Anglais", level: "Courant" },
     { name: "Espagnol", level: "Basique" },
   ],
-  activities: "Trail, boxe, et marchés.",
   ui: {
     skip: "Aller au contenu",
     nav: [
       { id: "work", label: "Expérience" },
       { id: "expertise", label: "Expertise" },
+      { id: "industries", label: "Secteurs" },
+      { id: "languages", label: "Langages" },
       { id: "projects", label: "Projets" },
-      { id: "background", label: "Parcours" },
+      { id: "outside", label: "À côté" },
       { id: "contact", label: "Contact" },
     ],
     bring: "Ce que j'apporte",
     work: "Expérience",
     earlier: "Avant",
     how: "Comment je travaille",
+    industries: "Secteurs",
+    industriesLead: "Le même travail, sur 3 marchés.",
+    code: "Langages",
+    codeLead: "Les 4 que j'utilise pour faire le travail.",
+    outside: "À côté du travail",
     projects: "Projets",
     projectsLead: "À côté des missions client, y compris les marchés et la crypto.",
     background: "Parcours",

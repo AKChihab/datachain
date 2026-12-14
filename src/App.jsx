@@ -441,7 +441,7 @@ export default function App() {
       <main id="content">
         <section className="border-t border-line px-5 py-16 md:px-8 md:py-24" aria-label={profile.ui.bring}>
           <SectionLabel index="01" title={profile.ui.bring} />
-          <dl className="grid gap-8 md:grid-cols-3">
+          <dl className="grid max-w-3xl gap-8 md:grid-cols-2">
             {profile.facts.map((fact) => (
               <div key={fact.label} className="border-t border-rule pt-4">
                 <dt className="text-base tracking-tight">{fact.label}</dt>
@@ -493,14 +493,6 @@ export default function App() {
               </article>
             ))}
           </div>
-          <div className="mt-16 grid gap-8 border-t border-rule pt-8 md:grid-cols-3">
-            {profile.industries.map((item) => (
-              <article key={item.name}>
-                <h3 className="text-base tracking-tight">{item.name}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-mute">{item.text}</p>
-              </article>
-            ))}
-          </div>
           <div id="stack" className="mt-16 border-t border-rule">
             {profile.stack.map((group) => (
               <div
@@ -516,8 +508,33 @@ export default function App() {
           </div>
         </section>
 
+        <section id="industries" className="scroll-mt-32 md:scroll-mt-20 border-t border-line px-5 py-16 md:px-8 md:py-24">
+          <SectionLabel index="04" title={profile.ui.industries} />
+          <p className="mb-8 max-w-xl text-sm text-mute">{profile.ui.industriesLead}</p>
+          <div className="grid gap-8 border-t border-rule pt-8 md:grid-cols-3">
+            {profile.industries.map((item) => (
+              <article key={item.name}>
+                <h3 className="text-base tracking-tight">{item.name}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-mute">{item.text}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="languages" className="scroll-mt-32 md:scroll-mt-20 border-t border-line px-5 py-16 md:px-8 md:py-24">
+          <SectionLabel index="05" title={profile.ui.code} />
+          <p className="mb-8 max-w-xl text-sm text-mute">{profile.ui.codeLead}</p>
+          <ul className="flex flex-wrap gap-x-10 gap-y-3 border-t border-rule pt-6">
+            {profile.code.map((name) => (
+              <li key={name} className="text-base tracking-tight">
+                {name}
+              </li>
+            ))}
+          </ul>
+        </section>
+
         <section id="projects" className="scroll-mt-32 md:scroll-mt-20 border-t border-line px-5 py-16 md:px-8 md:py-24">
-          <SectionLabel index="04" title={profile.ui.projects} />
+          <SectionLabel index="06" title={profile.ui.projects} />
           <p className="mb-8 max-w-xl text-sm text-mute">{profile.ui.projectsLead}</p>
           <div className="border-t border-rule">
             {profile.projects.map((project) => (
@@ -542,8 +559,17 @@ export default function App() {
           <p className="mt-6 text-sm text-mute">{profile.projectNote}</p>
         </section>
 
+        <section id="outside" className="scroll-mt-32 md:scroll-mt-20 border-t border-line px-5 py-16 md:px-8 md:py-24">
+          <SectionLabel index="07" title={profile.ui.outside} />
+          <div className="max-w-xl space-y-5 text-base leading-relaxed">
+            {profile.outside.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+        </section>
+
         <section id="background" className="scroll-mt-32 md:scroll-mt-20 border-t border-line px-5 py-16 md:px-8 md:py-24">
-          <SectionLabel index="05" title={profile.ui.background} />
+          <SectionLabel index="08" title={profile.ui.background} />
           <div className="grid gap-14 md:grid-cols-[1.3fr_0.7fr]">
             <div>
               <h3 className="font-mono text-[11px] tracking-[0.18em] uppercase text-mute">{profile.ui.education}</h3>
@@ -569,7 +595,6 @@ export default function App() {
                   </li>
                 ))}
               </ul>
-              <p className="mt-6 text-sm text-mute">{profile.activities}</p>
             </div>
           </div>
           <h3 className="mt-14 font-mono text-[11px] tracking-[0.18em] uppercase text-mute">{profile.ui.certificates}</h3>
@@ -597,7 +622,7 @@ export default function App() {
         </section>
 
         <section id="contact" className="scroll-mt-32 md:scroll-mt-20 bg-ink px-5 py-20 text-paper md:px-8 md:py-28">
-          <p className="font-mono text-[11px] tracking-[0.18em] uppercase text-paper/55">06 {profile.ui.contact}</p>
+          <p className="font-mono text-[11px] tracking-[0.18em] uppercase text-paper/55">09 {profile.ui.contact}</p>
           <p className="mt-4 max-w-md text-sm text-paper/70">{profile.ui.contactLead}</p>
           <ul className="mt-10 flex flex-wrap items-center gap-3">
             <li>
