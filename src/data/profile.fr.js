@@ -125,7 +125,7 @@ export const profileFr = {
       stack: "Python, SQL, SAS, dbt, Snowflake, Git, Azure, OpenAI",
     },
     {
-      title: "Analyste et ingénieur data",
+      title: "Data analyst et data engineer",
       company: "TotalEnergies",
       logo: "logos/totalenergies.png",
       start: "mai 2023",
@@ -161,7 +161,7 @@ export const profileFr = {
       stack: "SAS, SQL, Python, MicroStrategy, Excel",
     },
     {
-      title: "Data analyst et scientist",
+      title: "Data analyst et data scientist",
       company: "Banque Populaire du Nord",
       logo: "logos/banque-populaire.svg",
       start: "oct. 2018",
