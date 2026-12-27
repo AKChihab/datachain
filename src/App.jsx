@@ -351,6 +351,7 @@ function BookCall({ profile, lang, className }) {
                             email: String(data.get("email") || "").trim(),
                             slot: `${slotLabel(day, slot, lang)} (Europe/Paris)`,
                             message: String(data.get("message") || "").trim(),
+                            confirmation: profile.ui.bookMailNote,
                             _subject: profile.ui.bookSubject,
                             _replyto: String(data.get("email") || "").trim(),
                             _template: "table",
@@ -373,6 +374,7 @@ function BookCall({ profile, lang, className }) {
                     <p className="text-sm text-soft">
                       {profile.ui.bookPicked} {slotLabel(day, slot, lang)} (Europe/Paris).
                     </p>
+                    <p className="mt-2 text-sm text-soft">{profile.ui.bookMailNote}</p>
                     <label className="mt-4 block text-sm">
                       {profile.ui.bookName}
                       <input
