@@ -132,20 +132,63 @@ function clock(minute) {
   return `${String(Math.floor(minute / 60)).padStart(2, "0")}:${String(minute % 60).padStart(2, "0")}`;
 }
 
+function easterSunday(year) {
+  const a = year % 19;
+  const b = Math.floor(year / 100);
+  const c = year % 100;
+  const d = Math.floor(b / 4);
+  const e = b % 4;
+  const f = Math.floor((b + 8) / 25);
+  const g = Math.floor((b - f + 1) / 3);
+  const h = (19 * a + b - d - g + 15) % 30;
+  const i = Math.floor(c / 4);
+  const k = c % 4;
+  const l = (32 + 2 * e + 2 * i - h - k) % 7;
+  const m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const month = Math.floor((h + l - 7 * m + 114) / 31);
+  const day = ((h + l - 7 * m + 114) % 31) + 1;
+  return new Date(Date.UTC(year, month - 1, day));
+}
+
+function frenchHolidays(year) {
+  const easter = easterSunday(year);
+  const shift = (days) => {
+    const date = new Date(easter);
+    date.setUTCDate(date.getUTCDate() + days);
+    return `${date.getUTCMonth() + 1}-${date.getUTCDate()}`;
+  };
+  return new Set([
+    "1-1",
+    "5-1",
+    "5-8",
+    "7-14",
+    "8-15",
+    "11-1",
+    "11-11",
+    "12-25",
+    shift(1),
+    shift(39),
+    shift(50),
+  ]);
+}
+
+function isOpenDay(year, month, day, weekday) {
+  if (weekday === 0 || weekday === 6) return false;
+  return !frenchHolidays(year).has(`${month}-${day}`);
+}
+
 function upcomingDays(count = 8) {
   const now = parisParts(new Date());
   const cursor = new Date(Date.UTC(Number(now.year), Number(now.month) - 1, Number(now.day)));
   cursor.setUTCDate(cursor.getUTCDate() + 1);
   const days = [];
-  for (let guard = 0; days.length < count && guard < 40; guard += 1) {
+  for (let guard = 0; days.length < count && guard < 60; guard += 1) {
+    const year = cursor.getUTCFullYear();
+    const month = cursor.getUTCMonth() + 1;
+    const day = cursor.getUTCDate();
     const weekday = cursor.getUTCDay();
-    if (weekday !== 0 && weekday !== 6) {
-      days.push({
-        year: cursor.getUTCFullYear(),
-        month: cursor.getUTCMonth() + 1,
-        day: cursor.getUTCDate(),
-        weekday,
-      });
+    if (isOpenDay(year, month, day, weekday)) {
+      days.push({ year, month, day, weekday });
     }
     cursor.setUTCDate(cursor.getUTCDate() + 1);
   }
