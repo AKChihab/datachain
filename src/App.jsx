@@ -196,19 +196,23 @@ function upcomingDays(count = 8) {
 }
 
 function slotLabel(day, start, lang) {
-  return `${WEEKDAYS[lang][day.weekday]} ${day.day} ${MONTHS[lang][day.month - 1]}, ${clock(start)}-${clock(start + 15)}`;
-}
-
-function slotMailto(profile, day, start, lang) {
-  return `mailto:${profile.email}?subject=${encodeURIComponent(profile.ui.bookSubject)}&body=${encodeURIComponent(`${profile.ui.bookBody}${slotLabel(day, start, lang)} (Europe/Paris).`)}`;
+  return `${WEEKDAYS[lang][day.weekday]} ${day.day} ${MONTHS[lang][day.month - 1]} ${day.year}, ${clock(start)}-${clock(start + 15)}`;
 }
 
 function BookCall({ profile, lang, className }) {
   const [open, setOpen] = useState(false);
   const [dayIndex, setDayIndex] = useState(0);
+  const [slot, setSlot] = useState(null);
+  const [status, setStatus] = useState("idle");
   const dialog = useRef(null);
+  const formPanel = useRef(null);
   const days = open ? upcomingDays() : [];
   const day = days[dayIndex] ?? days[0];
+
+  useEffect(() => {
+    if (slot === null) return;
+    formPanel.current?.scrollIntoView({ block: "nearest" });
+  }, [slot, dayIndex, status]);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -241,6 +245,8 @@ function BookCall({ profile, lang, className }) {
         aria-expanded={open}
         onClick={() => {
           setDayIndex(0);
+          setSlot(null);
+          setStatus("idle");
           setOpen(true);
         }}
         className={className}
@@ -287,7 +293,11 @@ function BookCall({ profile, lang, className }) {
                       key={`${item.year}-${item.month}-${item.day}`}
                       type="button"
                       aria-pressed={index === dayIndex}
-                      onClick={() => setDayIndex(index)}
+                      onClick={() => {
+                        setDayIndex(index);
+                        setSlot(null);
+                        setStatus("idle");
+                      }}
                       className={`rounded-full border px-3 py-1.5 text-sm ${
                         index === dayIndex ? "border-ink bg-ink text-paper" : "border-line"
                       }`}
@@ -303,17 +313,112 @@ function BookCall({ profile, lang, className }) {
                       <p className="font-mono text-[11px] text-mute">{band.label}</p>
                       <div className="mt-2 grid grid-cols-4 gap-2">
                         {windowStarts(band.from, band.to).map((start) => (
-                          <a
+                          <button
                             key={start}
-                            href={slotMailto(profile, day, start, lang)}
-                            className="rounded-lg border border-line py-2 text-center text-sm"
+                            type="button"
+                            aria-pressed={slot === start}
+                            onClick={() => {
+                              setSlot(start);
+                              setStatus("idle");
+                            }}
+                            className={`rounded-lg border py-2 text-center text-sm ${
+                              slot === start ? "border-ink bg-ink text-paper" : "border-line"
+                            }`}
                           >
                             {clock(start)}
-                          </a>
+                          </button>
                         ))}
                       </div>
                     </div>
                   ))}
+                {day && slot !== null && status !== "sent" ? (
+                  <form
+                    ref={formPanel}
+                    className="mt-6 border-t border-line pt-5"
+                    onSubmit={async (event) => {
+                      event.preventDefault();
+                      const form = event.currentTarget;
+                      const data = new FormData(form);
+                      if (String(data.get("_honey") || "").trim()) return;
+                      setStatus("sending");
+                      try {
+                        const response = await fetch(`https://formsubmit.co/ajax/${profile.bookingEmail}`, {
+                          method: "POST",
+                          headers: { "Content-Type": "application/json", Accept: "application/json" },
+                          body: JSON.stringify({
+                            name: String(data.get("name") || "").trim(),
+                            email: String(data.get("email") || "").trim(),
+                            slot: `${slotLabel(day, slot, lang)} (Europe/Paris)`,
+                            message: String(data.get("message") || "").trim(),
+                            _subject: profile.ui.bookSubject,
+                            _replyto: String(data.get("email") || "").trim(),
+                            _template: "table",
+                            _captcha: "false",
+                          }),
+                        });
+                        const result = await response.json();
+                        const message = String(result.message || "");
+                        const accepted = String(result.success) === "true" || /activat/i.test(message);
+                        if (!response.ok || !accepted) {
+                          throw new Error(message || "send failed");
+                        }
+                        setStatus("sent");
+                        form.reset();
+                      } catch {
+                        setStatus("error");
+                      }
+                    }}
+                  >
+                    <p className="text-sm text-soft">
+                      {profile.ui.bookPicked} {slotLabel(day, slot, lang)} (Europe/Paris).
+                    </p>
+                    <label className="mt-4 block text-sm">
+                      {profile.ui.bookName}
+                      <input
+                        required
+                        name="name"
+                        autoComplete="name"
+                        className="mt-1 w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm text-ink outline-none"
+                      />
+                    </label>
+                    <label className="mt-3 block text-sm">
+                      {profile.ui.bookEmail}
+                      <input
+                        required
+                        type="email"
+                        name="email"
+                        autoComplete="email"
+                        className="mt-1 w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm text-ink outline-none"
+                      />
+                    </label>
+                    <label className="mt-3 block text-sm">
+                      {profile.ui.bookNote}
+                      <textarea
+                        name="message"
+                        rows={3}
+                        className="mt-1 w-full resize-none rounded-lg border border-line bg-paper px-3 py-2 text-sm text-ink outline-none"
+                      />
+                    </label>
+                    <input type="text" name="_honey" tabIndex={-1} autoComplete="off" className="hidden" />
+                    <button
+                      type="submit"
+                      disabled={status === "sending"}
+                      className="mt-4 inline-flex h-11 items-center rounded-full bg-ink px-5 text-sm text-paper disabled:opacity-60"
+                    >
+                      {status === "sending" ? profile.ui.bookSending : profile.ui.bookSend}
+                    </button>
+                    {status === "error" ? (
+                      <p className="mt-3 text-sm text-soft">
+                        {profile.ui.bookError} {profile.bookingEmail}
+                      </p>
+                    ) : null}
+                  </form>
+                ) : null}
+                {status === "sent" ? (
+                  <p ref={formPanel} className="mt-6 text-sm text-soft">
+                    {profile.ui.bookSent}
+                  </p>
+                ) : null}
               </div>
             </div>
           </div>,
