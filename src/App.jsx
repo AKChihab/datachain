@@ -345,6 +345,7 @@ function BookCall({ profile, lang, className }) {
                         const response = await fetch(`https://formsubmit.co/ajax/${profile.bookingEmail}`, {
                           method: "POST",
                           headers: { "Content-Type": "application/json", Accept: "application/json" },
+                          signal: AbortSignal.timeout(15000),
                           body: JSON.stringify({
                             name: String(data.get("name") || "").trim(),
                             email: String(data.get("email") || "").trim(),
